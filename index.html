@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jizryl Arboleda — Digital Scrapbook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0f1117;
+      --bg-2:        #161b27;
+      --bg-3:        #1e2535;
+      --card:        #1a2030;
+      --card-alt:    #1f2840;
+      --border:      rgba(255,255,255,0.07);
+      --border-acc:  rgba(245,185,60,0.35);
+      --amber:       #f5b93c;
+      --amber-pale:  rgba(245,185,60,0.12);
+      --blue:        #4a8cff;
+      --blue-pale:   rgba(74,140,255,0.12);
+      --steel:       #6b8ab0;
+      --text:        #e8eaf0;
+      --text-soft:   #9aa5bc;
+      --text-muted:  #5a6880;
+      --shadow:      0 4px 24px rgba(0,0,0,0.4);
+      --shadow-hover:0 10px 40px rgba(0,0,0,0.55);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 14px 36px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(15,17,23,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.15rem; color: var(--amber); letter-spacing: 0.04em;
+    }
+    .logo span { color: var(--text-soft); font-weight: 600; }
+
+    nav ul { list-style: none; display: flex; gap: 26px; }
+    nav ul a {
+      font-size: 0.77rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-soft);
+      text-decoration: none; transition: color 0.2s; position: relative;
+    }
+    nav ul a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--amber);
+      border-radius: 2px; transition: width 0.25s;
+    }
+    nav ul a:hover { color: var(--amber); }
+    nav ul a:hover::after { width: 100%; }
+
+    /* MAIN */
+    main {
+      position: relative; z-index: 1;
+      max-width: 1080px; margin: 0 auto;
+      padding: 96px 24px 80px;
+    }
+    section { margin-bottom: 80px; }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 22px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::before { content: '//'; opacity: 0.5; font-size: 0.85rem; }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--border-acc), transparent);
+      max-width: 180px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card); border-radius: 12px;
+      padding: 26px 30px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(245,185,60,0.25);
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* HERO */
+    #hero {
+      display: grid; grid-template-columns: 220px 1fr;
+      gap: 36px; align-items: start; padding-top: 16px;
+    }
+
+    .profile-frame {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 12px 36px;
+      box-shadow: var(--shadow);
+      position: relative; transition: transform 0.35s, box-shadow 0.35s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .profile-frame:hover {
+      transform: scale(1.025) rotate(-0.5deg);
+      box-shadow: var(--shadow-hover), 0 0 30px rgba(245,185,60,0.1);
+    }
+    .profile-frame::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 40px; height: 4px;
+      background: var(--amber); border-radius: 0 0 4px 0;
+    }
+    .img-placeholder {
+      width: 100%; aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+      border-radius: 8px; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 4rem; border: 1px solid var(--border);
+    }
+    .profile-frame img {
+      width: 100%; aspect-ratio: 1; object-fit: cover;
+      border-radius: 8px; display: block;
+    }
+    .profile-caption {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      text-align: center; color: var(--text-soft); margin-top: 10px; letter-spacing: 0.05em;
+    }
+
+    .hero-card {
+      background: var(--card); border-radius: 14px;
+      padding: 30px 34px; border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.7s 0.1s ease both;
+      position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(to right, var(--amber), var(--blue), transparent);
+    }
+    .hero-card::after {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle at top right, rgba(245,185,60,0.06), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif; font-size: 2.6rem; font-weight: 800;
+      color: var(--text); line-height: 1.1; margin-bottom: 4px;
+    }
+    .hero-name span { color: var(--amber); }
+    .hero-role {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      letter-spacing: 0.15em; color: var(--steel); text-transform: uppercase; margin-bottom: 14px;
+    }
+    .nickname-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .chip {
+      font-family: 'Space Mono', monospace; font-size: 0.72rem;
+      padding: 4px 12px; border-radius: 4px; background: var(--bg-3);
+      color: var(--amber); border: 1px solid var(--border-acc); letter-spacing: 0.06em;
+    }
+    .bio-text {
+      font-size: 0.93rem; line-height: 1.75; color: var(--text-soft);
+      padding: 14px 18px; background: var(--bg-3);
+      border-left: 3px solid var(--amber); border-radius: 0 8px 8px 0;
+    }
+
+    /* PERSONALITY */
+    .personality-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px;
+    }
+    .trait-card {
+      background: var(--card); border-radius: 10px; padding: 20px 16px;
+      text-align: center; border: 1px solid var(--border); box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .trait-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+    .trait-card:nth-child(1):hover { border-color: #f5b93c; }
+    .trait-card:nth-child(2):hover { border-color: #6af; }
+    .trait-card:nth-child(3):hover { border-color: #7edc6e; }
+    .trait-card:nth-child(4):hover { border-color: #ff7a5a; }
+    .trait-card:nth-child(5):hover { border-color: #b98fff; }
+    .trait-card:nth-child(6):hover { border-color: #52d9c8; }
+    .trait-card:nth-child(1) { animation-delay: 0.05s; }
+    .trait-card:nth-child(2) { animation-delay: 0.11s; }
+    .trait-card:nth-child(3) { animation-delay: 0.17s; }
+    .trait-card:nth-child(4) { animation-delay: 0.23s; }
+    .trait-card:nth-child(5) { animation-delay: 0.29s; }
+    .trait-card:nth-child(6) { animation-delay: 0.35s; }
+    .trait-emoji { font-size: 1.8rem; margin-bottom: 10px; }
+    .trait-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+    .trait-desc { font-size: 0.73rem; color: var(--text-muted); line-height: 1.45; }
+
+    /* TWO-COL */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    /* FOOD */
+    .food-list { display: flex; flex-direction: column; gap: 9px; }
+    .food-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 14px; background: var(--bg-3); border-radius: 8px;
+      font-size: 0.87rem; color: var(--text-soft); font-weight: 500;
+      border: 1px solid transparent; transition: border-color 0.2s, color 0.2s;
+    }
+    .food-item:hover { border-color: var(--border-acc); color: var(--text); }
+
+    .color-swatch {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 18px; border-radius: 8px;
+      background: linear-gradient(to right, rgba(245,185,60,0.15), rgba(245,185,60,0.05));
+      border: 1px solid var(--border-acc);
+      font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--amber);
+      margin-top: 10px;
+    }
+    .drink-note {
+      font-family: 'Space Mono', monospace; font-size: 0.78rem;
+      color: var(--text-muted); margin-top: 10px; letter-spacing: 0.03em;
+    }
+
+    /* ENT */
+    .ent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .ent-item {
+      background: var(--card); border-radius: 12px; padding: 20px 14px;
+      text-align: center; border: 1px solid var(--border); box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      animation: fadeUp 0.6s ease both;
+    }
+    .ent-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: rgba(74,140,255,0.4); }
+    .ent-item:nth-child(1) { animation-delay: 0.05s; }
+    .ent-item:nth-child(2) { animation-delay: 0.14s; }
+    .ent-item:nth-child(3) { animation-delay: 0.23s; }
+    .ent-emoji { font-size: 2rem; margin-bottom: 9px; }
+    .ent-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .ent-tag { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.08em; }
+
+    /* CRUSH / HP */
+    .crush-card { text-align: center; position: relative; overflow: hidden; background: linear-gradient(135deg, var(--card), var(--card-alt)); }
+    .crush-card::before { content: '💛'; font-size: 7rem; opacity: 0.05; position: absolute; top: -10px; right: -10px; pointer-events: none; }
+    .crush-label { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .crush-name { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--amber); }
+    .hp-card { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--card), #1a1d30); }
+    .hp-card::after { content: '⚡'; font-size: 5rem; opacity: 0.07; position: absolute; bottom: -10px; right: 10px; pointer-events: none; }
+    .hp-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+    .hp-reason { font-size: 0.88rem; color: var(--text-soft); line-height: 1.75; border-left: 2px solid var(--blue); padding-left: 14px; }
+
+    /* MUSIC */
+    .music-hero {
+      background: linear-gradient(135deg, var(--card), #0e1520);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 28px 30px; position: relative; overflow: hidden; margin-bottom: 18px;
+    }
+    .music-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(74,140,255,0.07), transparent 60%);
+      pointer-events: none;
+    }
+    .music-hero-top { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+
+    .vinyl {
+      width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(
+        #1a1a1a 0deg, #2d2d2d 30deg, #1a1a1a 60deg, #2d2d2d 90deg,
+        #1a1a1a 120deg, #2d2d2d 150deg, #1a1a1a 180deg, #2d2d2d 210deg,
+        #1a1a1a 240deg, #2d2d2d 270deg, #1a1a1a 300deg, #2d2d2d 330deg, #1a1a1a 360deg
+      );
+      border: 3px solid #383838;
+      display: flex; align-items: center; justify-content: center;
+      animation: spin 8s linear infinite;
+      box-shadow: 0 0 0 6px rgba(74,140,255,0.08);
+    }
+    .vinyl::after { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .music-therapy-text {
+      font-size: 0.92rem; color: var(--text-soft); line-height: 1.75;
+      padding: 14px 18px; background: var(--bg-3);
+      border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0;
+    }
+
+    .music-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .music-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 16px;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .music-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(74,140,255,0.15);
+      border-color: rgba(74,140,255,0.35);
+    }
+    .music-card-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .music-card-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .music-card-sub { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.05em; margin-bottom: 10px; }
+    .music-card-desc { font-size: 0.8rem; color: var(--text-soft); line-height: 1.55; }
+
+    .ost-card {
+      background: linear-gradient(135deg, #0e1624, #111a2c);
+      border: 1px solid rgba(74,140,255,0.25); border-radius: 12px;
+      padding: 22px 26px; display: flex; align-items: center; gap: 20px;
+      margin-top: 18px; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .ost-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(74,140,255,0.18); }
+    .ost-note { font-size: 2.2rem; flex-shrink: 0; animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+    .ost-label { font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+    .ost-song { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .ost-artist { font-size: 0.82rem; color: var(--text-soft); }
+    .ost-source { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* MOMENT */
+    .moment-card {
+      text-align: center; padding: 50px 40px;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--card), #0e1520);
+    }
+    .moment-card::before { content: '\201C'; font-family: 'Syne', sans-serif; font-size: 8rem; color: var(--amber); opacity: 0.08; position: absolute; top: 0; left: 20px; line-height: 1; }
+    .moment-card::after  { content: '\201D'; font-family: 'Syne', sans-serif; font-size: 8rem; color: var(--amber); opacity: 0.08; position: absolute; bottom: -30px; right: 20px; line-height: 1; }
+    .moment-text { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--text); line-height: 1.6; max-width: 580px; margin: 0 auto; }
+    .moment-text em { color: var(--amber); font-style: normal; }
+    .moment-sub { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-muted); margin-top: 18px; letter-spacing: 0.08em; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card, .trait-card, .ent-item, .music-card, .ost-card {
+      opacity: 0; animation: fadeUp 0.6s ease both;
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 28px 20px 48px;
+      color: var(--text-muted); font-family: 'Space Mono', monospace;
+      font-size: 0.78rem; letter-spacing: 0.06em;
+      border-top: 1px solid var(--border);
+    }
+    footer span { color: var(--amber); }
+
+    /* RESPONSIVE */
+    @media (max-width: 760px) {
+      #hero { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .ent-grid { grid-template-columns: 1fr 1fr; }
+      .music-grid { grid-template-columns: 1fr 1fr; }
+      nav ul { gap: 14px; }
+      .hero-name { font-size: 2rem; }
+      .profile-frame { max-width: 200px; margin: 0 auto; }
+      main { padding-top: 84px; }
+      .ost-card { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      nav ul { display: none; }
+      .ent-grid { grid-template-columns: 1fr; }
+      .music-grid { grid-template-columns: 1fr; }
+      .personality-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* DREAM SECTION */
+    .dream-banner {
+      background: linear-gradient(135deg, #0d1520, #111d2e);
+      border: 1px solid rgba(74,140,255,0.2);
+      border-radius: 14px; padding: 32px 30px;
+      position: relative; overflow: hidden;
+    }
+    .dream-banner-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(74,140,255,0.08), transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(100,220,120,0.05), transparent 50%);
+      pointer-events: none;
+    }
+    .dream-content {
+      display: flex; align-items: flex-start; gap: 22px; margin-bottom: 28px; position: relative;
+    }
+    .dream-icon {
+      font-size: 3rem; flex-shrink: 0;
+      width: 72px; height: 72px;
+      background: rgba(74,140,255,0.12);
+      border: 1px solid rgba(74,140,255,0.25);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .dream-label {
+      font-family: 'Space Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.15em; color: var(--blue); margin-bottom: 6px;
+    }
+    .dream-title {
+      font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+      color: var(--text); margin-bottom: 10px;
+      background: linear-gradient(to right, #fff, #4a8cff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .dream-desc {
+      font-size: 0.88rem; color: var(--text-soft); line-height: 1.75; max-width: 480px;
+    }
+    .dream-stats {
+      display: flex; align-items: center; gap: 0;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 20px; position: relative;
+    }
+    .stat-item { text-align: center; padding: 0 20px; flex: 1; }
+    .stat-val {
+      font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+      color: var(--amber); margin-bottom: 4px;
+    }
+    .stat-key {
+      font-family: 'Space Mono', monospace; font-size: 0.65rem;
+      color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .stat-divider { width: 1px; height: 36px; background: var(--border); flex-shrink: 0; }
+    @media (max-width: 600px) {
+      .dream-content { flex-direction: column; }
+      .dream-stats { flex-wrap: wrap; gap: 12px; }
+      .stat-divider { display: none; }
+      .stat-item { min-width: 80px; }
+    }
+
+    /* Image wrappers in cards */
+    .ent-img-wrap {
+      width: 100%; height: 110px; overflow: hidden;
+      border-radius: 8px; margin-bottom: 10px;
+      background: var(--bg-3);
+      flex-shrink: 0;
+    }
+    .ent-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center top;
+      display: block; border-radius: 8px;
+      transition: transform 0.4s ease;
+    }
+    .ent-item:hover .ent-img-wrap img { transform: scale(1.06); }
+
+    .hp-img-wrap {
+      width: 100%; height: 90px; overflow: hidden;
+      border-radius: 8px; margin-bottom: 12px;
+      background: var(--bg-3); flex-shrink: 0;
+    }
+    .hp-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: center 20%;
+      display: block; border-radius: 8px;
+    }
+
+    .music-img-wrap {
+      width: 72px; height: 72px; overflow: hidden;
+      border-radius: 8px; margin: 0 auto 10px;
+      background: var(--bg-3); flex-shrink: 0;
+    }
+    .music-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">JIJIZ<span>.EXE</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#personality">Vibe</a></li>
+      <li><a href="#favorites">Faves</a></li>
+      <li><a href="#entertainment">Watch</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#moment">Story</a></li>
+      <li><a href="#dream">Dream</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="about">
+      <div class="section-label">Hello, world</div>
+      <div id="hero">
+        <div class="profile-frame">
+          <img src="myprofile.jpeg" />
+          <div class="profile-caption">// jizryl_arboleda</div>
+        </div>
+        <div class="hero-card">
+          <h1 class="hero-name">Jizryl <span>Arboleda</span></h1>
+          <div class="hero-role">// male · 27 y/o · born sept. 19, 1998 · grounded · driven</div>
+          <div class="nickname-chips">
+            <span class="chip">Jijiz</span>
+            <span class="chip">Ikloy</span>
+            <span class="chip">Jiz</span>
+            <span class="chip">Mongs</span>
+          </div>
+          <p class="bio-text">
+            Normalized basic human decency status doesn't excuse disrespect.<br>Stay grounded.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONALITY -->
+    <section id="personality" class="reveal">
+      <div class="section-label">My Vibe</div>
+      <div class="personality-grid">
+        <div class="trait-card">
+          <div class="trait-emoji">😎</div>
+          <div class="trait-name">Chill</div>
+          <div class="trait-desc">Sometimes funny when the mood hits</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-emoji">🌙</div>
+          <div class="trait-name">Dreamer</div>
+          <div class="trait-desc">Always imagining what could be</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-emoji">🏡</div>
+          <div class="trait-name">Family First</div>
+          <div class="trait-desc">Where love begins and ends</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-emoji">🔥</div>
+          <div class="trait-name">Driven</div>
+          <div class="trait-desc">Eyes on the goal — always</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-emoji">🧠</div>
+          <div class="trait-name">Analytical</div>
+          <div class="trait-desc">Thinking before acting</div>
+        </div>
+        <div class="trait-card">
+          <div class="trait-emoji">💪</div>
+          <div class="trait-name">Resilient</div>
+          <div class="trait-desc">Built different under pressure</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="favorites" class="reveal">
+      <div class="section-label">The Essentials</div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">🍽️ Food Loves</div>
+          <div class="food-list">
+            <div class="food-item">🥢 Siopao</div>
+            <div class="food-item">🍕 Alberto's Pizza</div>
+            <div class="food-item">🍝 Jollibee Spaghetti</div>
+            <div class="food-item">🍖 Adobong Baboy</div>
+            <div class="food-item">🍲 Sinigang</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎨 Favorite Color</div>
+          <div class="color-swatch">
+            <span style="width:16px;height:16px;border-radius:50%;background:#f5b93c;display:inline-block;"></span>
+            Yellow — warm, bright, hopeful
+          </div>
+          <div style="margin-top: 22px;">
+            <div class="card-title">🥤 Drink</div>
+            <div class="drink-note">// health conscious · no high sugar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTERTAINMENT -->
+    <section id="entertainment" class="reveal">
+      <div class="section-label">Currently Watching</div>
+      <div class="ent-grid">
+        <div class="ent-item">
+          <img src="harrypotter.png" />
+          <div class="ent-title">Harry Potter</div>
+          <div class="ent-tag">Movie Series</div>
+        </div>
+        <div class="ent-item">
+          <div class="ent-img-wrap"><img src="teenwolf.png" alt="Teen Wolf" /></div>
+          <div class="ent-title">Teen Wolf</div>
+          <div class="ent-tag">TV Series</div>
+        </div>
+        <div class="ent-item">
+          <div class="ent-img-wrap"><img src="lovelyrunner.png"Lovely Runner" /></div>
+          <div class="ent-title">Lovely Runner</div>
+          <div class="ent-tag">K-Drama</div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:18px;">
+        <div class="card crush-card">
+          <img src="kathryn.png" alt="Kathryn Bernardo" style="width:90px;height:90px;object-fit:cover;border-radius:50%;margin:0 auto 12px;display:block;border:2px solid rgba(245,185,60,0.4);" />
+          <div class="crush-label">// Celebrity Crush</div>
+          <div class="crush-name">Kathryn Bernardo</div>
+        </div>
+        <div class="card hp-card">
+          <div class="hp-img-wrap"><img src="hp.png"Harry Potter" /></div>
+          <div class="hp-title">⚡ Harry Potter</div>
+          <div class="hp-reason">This series taught me about friendship, family, loyalty, and connection — values that stayed with me for life.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px; background:linear-gradient(135deg, var(--card), #1a1630);">
+        <div class="card-title">🎬 K-Drama Lover</div>
+        <p style="font-size:0.88rem;color:var(--text-soft);line-height:1.75;">
+          K-Dramas hit different. The storylines, the emotions, the OSTs — they pull you in completely. Always down for a good drama binge, especially when the OST slaps hard.
+        </p>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section id="music" class="reveal">
+      <div class="section-label">Music is Therapy</div>
+
+      <div class="music-hero">
+        <div class="music-hero-top">
+          <div class="vinyl"></div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:4px;">Music is my therapy</div>
+            <div style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--blue);letter-spacing:0.1em;">// when sad · when broken · always there</div>
+          </div>
+        </div>
+        <p class="music-therapy-text">
+          Music has always been my safe place. When I'm sad, when I'm broken — music is the one that understands without asking. It heals in ways words can't, and I'll always be grateful for that.
+        </p>
+      </div>
+
+      <div class="music-grid">
+        <div class="music-card">
+          <div class="music-card-icon"><div class="music-img-wrap"><img src="justineb.png"Justin Bieber" /></div></div>
+          <div class="music-card-title">Justin Bieber</div>
+          <div class="music-card-sub">// Favorite Artist</div>
+          <div class="music-card-desc">The voice, the lyrics, the feel — JB never misses. A legend in my playlist.</div>
+        </div>
+        <div class="music-card">
+          <div class="music-card-icon">🇵🇭</div>
+          <div class="music-card-title">OPM</div>
+          <div class="music-card-sub">// Filipino Music</div>
+          <div class="music-card-desc">Overboard fan of OPM. Filipino music hits the soul — it's identity in every beat and lyric.</div>
+        </div>
+        <div class="music-card">
+          <div class="music-card-icon"><div class="music-img-wrap"><img src="benandben.png" alt="Ben&Ben" /></div></div>
+          <div class="music-card-title">Ben&amp;Ben</div>
+          <div class="music-card-sub">// Favorite OPM Band</div>
+          <div class="music-card-desc">
+            <span style="color:var(--amber);font-weight:600;">"Lifetime"</span> is the one. Ben&amp;Ben's music lives in the chest, not just the ears.
+          </div>
+        </div>
+      </div>
+
+      <!-- Fave OST -->
+      <div class="ost-card">
+        <img src="somewheresomeday.png"Somewhere Someday" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid rgba(74,140,255,0.3);" />
+        <div class="ost-info">
+          <div class="ost-label">// Favorite K-Drama OST</div>
+          <div class="ost-song">Somewhere Only We Know</div>
+          <div class="ost-artist">by Sung Si Kyung</div>
+          <div class="ost-source">Legend of the Blue Sea OST · A song that stays with you forever</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOMENT -->
+    <section id="moment" class="reveal">
+      <div class="section-label">A Page From My Story</div>
+      <div class="card moment-card">
+        <p class="moment-text">
+          When I got sick — it felt like my <em>"second life"</em> started.
+        </p>
+        <p class="moment-sub">// a turning point that changed everything ✦</p>
+      </div>
+    </section>
+
+
+    <!-- DREAM / GOAL -->
+    <section id="dream" class="reveal">
+      <div class="section-label">Dream & Goal</div>
+
+      <div class="dream-banner">
+        <div class="dream-banner-bg"></div>
+        <div class="dream-content">
+          <div class="dream-icon">📊</div>
+          <div>
+            <div class="dream-label">// future role · career goal</div>
+            <div class="dream-title">Data Analyst</div>
+            <div class="dream-desc">
+              Numbers tell stories — and I want to be the one reading them. Someday, I'll turn raw data into real decisions. Analytical by nature, driven by purpose.
+            </div>
+          </div>
+        </div>
+        <div class="dream-stats">
+          <div class="stat-item">
+            <div class="stat-val">Sept 19</div>
+            <div class="stat-key">Birthday</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-val">1998</div>
+            <div class="stat-key">Birth Year</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-val">27</div>
+            <div class="stat-key">Age</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-val">Data</div>
+            <div class="stat-key">Dream Field</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:18px;">
+        <div class="card" style="background:linear-gradient(135deg,var(--card),#0d1a10);border-color:rgba(100,220,120,0.2);">
+          <div class="card-title">🎯 The Goal</div>
+          <p style="font-size:0.88rem;color:var(--text-soft);line-height:1.8;">
+            Becoming a <span style="color:#6edc78;font-weight:600;">Data Analyst</span> isn't just a career move — it's the perfect match for who I already am. Analytical, driven, and detail-oriented. The data world needs people who think like me.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <span style="font-family:'Space Mono',monospace;font-size:0.68rem;padding:4px 10px;border-radius:4px;background:rgba(100,220,120,0.1);color:#6edc78;border:1px solid rgba(100,220,120,0.25);">SQL</span>
+            <span style="font-family:'Space Mono',monospace;font-size:0.68rem;padding:4px 10px;border-radius:4px;background:rgba(100,220,120,0.1);color:#6edc78;border:1px solid rgba(100,220,120,0.25);">Python</span>
+            <span style="font-family:'Space Mono',monospace;font-size:0.68rem;padding:4px 10px;border-radius:4px;background:rgba(100,220,120,0.1);color:#6edc78;border:1px solid rgba(100,220,120,0.25);">Data Viz</span>
+            <span style="font-family:'Space Mono',monospace;font-size:0.68rem;padding:4px 10px;border-radius:4px;background:rgba(100,220,120,0.1);color:#6edc78;border:1px solid rgba(100,220,120,0.25);">Analytics</span>
+          </div>
+        </div>
+        <div class="card" style="background:linear-gradient(135deg,var(--card),#1a1209);border-color:rgba(245,185,60,0.2);">
+          <div class="card-title">💡 Why Data?</div>
+          <p style="font-size:0.88rem;color:var(--text-soft);line-height:1.8;">
+            I've always been analytical — connecting patterns, asking why, and digging deeper than the surface. Data Analysis is where logic meets impact. And I'm built for both.
+          </p>
+          <div style="margin-top:14px;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--amber);letter-spacing:0.06em;">
+            // analytical · logical · detail-driven
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>✦</span> jizryl arboleda · stay grounded · built different <span>✦</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.music-card').forEach((el, i) => {
+      el.style.animationDelay = `${0.07 * i}s`;
+    });
+  </script>
+</body>
+</html>
